@@ -1,260 +1,244 @@
-<div align="center">
+<a href="https://rafatmomin.github.io">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <img src="assets/hero-light.svg" width="100%" alt="Rafat Momin. Computer Engineer, Software Developer, Systems and ML Security Researcher. B.S. Computer Engineering, Iowa State University, December 2026. Available January 2027, open to relocation.">
+  </picture>
+</a>
 
-# Rafat Momin
+<p align="center">
+  <a href="https://rafatmomin.github.io"><b>Portfolio</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/rafatmomin"><b>LinkedIn</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="mailto:rafatmom@iastate.edu"><b>rafatmom@iastate.edu</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="https://github.com/RafatMomin?tab=repositories"><b>Repositories</b></a>
+</p>
 
-**Computer Engineering senior at Iowa State University, working at the boundary of computer architecture and machine learning security.**
+I build software that has to hold up under real conditions: video pipelines that adapt when the
+network doesn't cooperate, telemetry that explains *why* playback broke, and firmware that talks to
+real hardware. Alongside that, I study how machine-learning systems fail under attack, and where
+the defenses quietly stop working.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-rafatmomin-2563EB?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/rafatmomin)
-[![Email](https://img.shields.io/badge/Email-rafatmom%40iastate.edu-2563EB?style=flat-square&logo=maildotru&logoColor=white)](mailto:rafatmom@iastate.edu)
+> **Looking for** full-time roles in **software, backend, embedded systems and security engineering**
+> starting January 2027. Also open to graduate research in trustworthy ML. Happy to relocate.
 
-</div>
+<br>
 
-<div align="center">
+## Selected Engineering Work
 
-Graduating **December 2026** · Available for **new-grad roles starting January 2027** in embedded systems, hardware, and ML systems · Applying to **PhD programs in trustworthy ML** for Fall 2027
+### StreamForge &nbsp;<sub>adaptive bitrate video streaming</sub>
 
-</div>
+<a href="https://github.com/RafatMomin/streamforge"><img src="https://raw.githubusercontent.com/RafatMomin/streamforge/main/docs/images/demo.gif" width="100%" alt="StreamForge player: the Sintel trailer starts on a throttled ~500 kbps link at low quality, then ABR climbs to 1080p when bandwidth returns"></a>
 
----
-
-<table align="center">
-<tr>
-<td align="center" width="33%">
-
-**5-Stage Pipelined MIPS**
-<br/>58.04 MHz (SW-scheduled) · 53.27 MHz (HW-scheduled)
-<br/>VHDL, full hazard detection + forwarding
-
-</td>
-<td align="center" width="33%">
-
-**100+ img/sec Batched Inference**
-<br/>TinyImageNet, GPU-profiled
-<br/>up from 6.7 img/sec single-image
-
-</td>
-<td align="center" width="33%">
-
-**8×8 Tiled Fixed-Point Inference**
-<br/>Custom C++ CNN engine
-<br/>runs unmodified on x86 and Zynq (ZedBoard)
-
-</td>
-</tr>
-</table>
-
----
-
-## Research
-
-Advised by Dr. Debopriya Roy Dipta (Assistant Professor, University of Akron), I'm building
-**ModelGuard**: a study of whether poisoned training samples can be caught at the data stage,
-before they degrade a trained classifier, rather than diagnosed afterward from an accuracy drop.
-
-**Method:** inject controlled label-flipping attacks at varying poison rates, then use an
-Isolation Forest anomaly detector to flag suspected poisoned rows, and measure whether removing
-flagged rows and retraining recovers accuracy. Code and results are not yet public while the work
-is prepared for submission.
-
-**Research interests:** trustworthy and secure machine learning, data poisoning and adversarial
-robustness, model reliability and evaluation, applied ML for real-world systems.
-
----
-
-## Featured work
+Upload a video, get adaptive **HLS and MPEG-DASH** streaming out: transcoding pipeline, ABR player
+and network-throttling tests, end to end.
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**[Pipeline_Processor-Software-Hardware-Scheduled-5-Stage](https://github.com/RafatMomin/Pipeline_Processor-Software-Hardware-Scheduled-5-Stage)**
+**Problem.** Serve one video to viewers on very different networks without freezing. That takes a
+bitrate ladder whose renditions are keyframe-aligned, so the player can switch quality at any
+segment boundary.
 
-Two independent 32-bit, 5-stage pipelined MIPS datapaths in structural VHDL — one
-hardware-scheduled, one software-scheduled — each with its own hazard detection and forwarding
-logic. Team project with Tyler Kloser.
+**Built.** Async FastAPI service, Celery + Redis workers running a single-decode FFmpeg ladder
+(360p to 1080p), one CMAF segment set shared by both HLS and DASH manifests, and a React player
+wrapping hls.js and dash.js with live ABR telemetry.
 
-`VHDL` · `ModelSim`
-
-**58.04 MHz (software-scheduled) and 53.27 MHz (hardware-scheduled), benchmarked on three MIPS test programs.**
-
-</td>
-<td width="50%" valign="top">
-
-**[dnn-gpu-training-tinyimagenet](https://github.com/RafatMomin/dnn-gpu-training-tinyimagenet)**
-
-CNN training and inference profiling on TinyImageNet with TensorFlow on NVIDIA GPUs — a 200-class
-from-scratch training run through single-image and batched inference benchmarking. Co-authored
-with Owen Parker.
-
-`Python` · `TensorFlow` · `CUDA`
-
-**Batched inference reaches 100+ img/sec, up from 6.7 img/sec single-image — profiled while training a from-scratch CNN across 3/10/100-epoch runs.**
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[cnn-inference-engine-fpga](https://github.com/RafatMomin/cnn-inference-engine-fpga)**
-
-A C++ CNN inference engine with a tiled, cache-aware compute path and a fixed-point numeric core,
-deployed unmodified on both an x86 host and a Zynq FPGA (ZedBoard) via Vitis.
-
-`C++` · `Vitis` · `Zynq-7000`
-
-**8×8 output-space tiling for cache reuse, running on both x86 and ZedBoard targets.**
+<sub>`Python` `FastAPI` `Celery` `Redis` `FFmpeg` `PostgreSQL` `S3` `React` `TypeScript` `Docker` `Playwright`</sub>
 
 </td>
 <td width="50%" valign="top">
 
-**[autonomous-robot-tm4c](https://github.com/RafatMomin/autonomous-robot-tm4c)**
+**Measured**
 
-Autonomous navigation firmware for a TM4C123G-driven iRobot Create 2, combining cliff/bump
-sensing, IR and ultrasonic scanning, and UART-based control.
+- 60 s 1080p source to a 4-rendition ladder in **11.35 s (5.3× realtime)**, median of 5 runs
+- Throttled 20 Mbps → 1.5 Mbps → 400 kbps → 20 Mbps: dash.js decided to recover **0.7 s** after bandwidth returned, with **1 stall** over the whole run
+- **179 automated tests** (pytest, Vitest, Playwright) with **93%** backend line coverage
 
-`Embedded C` · `TM4C123G`
-
-**0° to 180° scan classification into human / teammate / debris by object width, driven entirely by onboard sensor fusion.**
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-**[smart-polling-voting-app](https://github.com/RafatMomin/smart-polling-voting-app)**
-
-Android polling app with campus-geofenced eligibility and live results, backed by a modular
-Spring Boot API. A 3-person team project — I built the geofencing/eligibility, signup + OTP, and
-chatbot UI features on the Android side.
-
-`Java` · `Android` · `Spring Boot`
-
-**Client-side geofence eligibility check backed by a server-side WebSocket live-results broadcast.**
-
-</td>
-<td width="50%" valign="top">
-
-**[Single_Cycle_Processor](https://github.com/RafatMomin/Single_Cycle_Processor)**
-
-A 32-bit single-cycle MIPS processor in structural VHDL, supporting arithmetic, logic, memory, and
-control-flow instructions. Team project with Tyler Kloser.
-
-`VHDL` · `QuestaSim` · `MARS`
-
-**Full single-cycle datapath verified against a hand-written MIPS test-program suite.**
+[Repository](https://github.com/RafatMomin/streamforge) · [ABR test results](https://github.com/RafatMomin/streamforge#abr-test-results) · [Architecture](https://github.com/RafatMomin/streamforge/blob/main/docs/ARCHITECTURE.md)
 
 </td>
 </tr>
 </table>
 
----
+### StreamPulse &nbsp;<sub>real-time video quality-of-experience analytics · built with <a href="https://github.com/konokuzzaman">@konokuzzaman</a></sub>
 
-## Capability map
+<a href="https://github.com/RafatMomin/streampulse"><img src="https://raw.githubusercontent.com/RafatMomin/streampulse/main/docs/images/dashboard-tour.gif" width="100%" alt="StreamPulse dashboard tour: live overview, explore, sessions, alerts and demo player"></a>
 
-```mermaid
-flowchart TB
-    subgraph ARCH["Computer Architecture"]
-        A1["Pipeline_Processor-<br/>Software-Hardware-<br/>Scheduled-5-Stage"]
-        A2["Single_Cycle_Processor"]
-        A3["vhdl_architecture_test"]
-        A4["combinational-logic-test"]
-    end
+The system a streaming team opens when viewers start complaining: player telemetry in, QoE metrics
+and scoped alerts out.
 
-    subgraph EMBED["Embedded Systems"]
-        E1["autonomous-robot-tm4c"]
-        E2["Senior design:<br/>servo calibration<br/>platform (Raspberry Pi)"]
-    end
+<table>
+<tr>
+<td width="50%" valign="top">
 
-    subgraph MLSYS["ML Systems and Acceleration"]
-        M1["cnn-inference-engine-fpga"]
-        M2["dnn-gpu-training-tinyimagenet"]
-    end
+**Problem.** Answer *"is anyone having a bad time right now, and why?"* by turning raw playback
+events into startup time, rebuffering ratio and error metrics, then alerting on the specific CDN,
+device or player version that broke.
 
-    subgraph MLSEC["ML Security"]
-        S1["ModelGuard (private)"]
-    end
-```
+**Built.** TypeScript player SDK and viewer simulator, FastAPI ingest over batched HTTP and
+WebSocket, idempotent writes into TimescaleDB, a sessionizer and hysteresis-based alert engine,
+plus React and Grafana dashboards.
 
----
+<sub>`Python` `FastAPI` `WebSocket` `PostgreSQL` `TimescaleDB` `React` `TypeScript` `Grafana` `Locust` `Docker`</sub>
+
+</td>
+<td width="50%" valign="top">
+
+**Measured**
+
+- **~3,000 events/s** ingest at **p95 290 ms** on a single API process, zero failures
+- 24-hour aggregate query over 2.59 M events: **192 ms → 3.6 ms (54×)** with continuous aggregates
+- Scored against injected-fault ground truth: a CDN outage detected in **66 s** and correctly scoped to the failing CDN
+
+[Repository](https://github.com/RafatMomin/streampulse) · [Benchmarks](https://github.com/RafatMomin/streampulse#-measured-results) · [Design decisions](https://github.com/RafatMomin/streampulse/tree/main/docs/adr)
+
+</td>
+</tr>
+</table>
+
+### Automated Servo Calibration Platform &nbsp;<sub>industry-sponsored senior design · 2026</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/servo-system-dark.svg">
+  <img src="assets/servo-system-light.svg" width="100%" alt="System overview: Flask operator UI, Python calibration controller on a Raspberry Pi, PWM to the servo, GPIO limit switches, I2C sensors, diagnostics and JSON logs">
+</picture>
+
+A Raspberry Pi 5 platform that calibrates servos automatically for an industry prototype. Python
+drives a **PCA9685** PWM controller over **I2C**, reads **GPIO** limit switches and **Hall-effect**
+sensor feedback, and sweeps servo endpoints across **500–2500 µs** pulse widths. A **Flask** interface
+and a JSON configuration and logging pipeline handle device control, monitoring and diagnostics. Built
+with a multidisciplinary team, turning client requirements into tested procedures.
+
+<sub>`Python` `Flask` `Raspberry Pi 5` `PCA9685` `I2C` `PWM` `GPIO` · Source is client-owned and not public.</sub>
+
+### More engineering
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**[Pipelined MIPS Processor](https://github.com/RafatMomin/Pipeline_Processor-Software-Hardware-Scheduled-5-Stage)**<br>
+<sub>VHDL · ModelSim · team of two</sub>
+
+Two 32-bit, 5-stage MIPS datapaths in structural VHDL: one relying on compiler-inserted NOPs, one with
+hardware hazard detection and forwarding.
+
+Synthesized at **58.04 MHz** (software-scheduled) and **53.27 MHz** (hardware-scheduled), benchmarked
+on three MIPS programs.
+
+</td>
+<td width="50%" valign="top">
+
+**[Autonomous Rover Firmware](https://github.com/RafatMomin/autonomous-robot-tm4c)**<br>
+<sub>Embedded C · TM4C123G · iRobot Create 2</sub>
+
+Firmware for a TM4C123G driving an iRobot Create 2: cliff and bump sensing, IR and ultrasonic
+scanning, servo sweeps and UART control.
+
+A 0–180° sensor sweep classifies each object by its measured physical width, all on the
+microcontroller.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+**[Smart Polling & Voting App](https://github.com/RafatMomin/smart-polling-voting-app)**<br>
+<sub>Java · Android · Spring Boot · WebSocket · team project</sub>
+
+Android polling app with campus-geofenced eligibility and live results from a Spring Boot backend.
+I built Android features including the geofencing eligibility check, signup with OTP verification and
+the chatbot UI.
+
+[Demo video](https://www.youtube.com/watch?v=RlSfbTIuS_M)
+
+</td>
+</tr>
+</table>
+
+<br>
 
 ## Experience
 
-| Role | Organization | Dates | |
-|---|---|---|---|
-| Embedded Systems Engineer, Senior Design | Trigger Interactive, Brookings SD | Jan 2026 – present | Closed-loop servo calibration platform on Raspberry Pi: PWM control, GPIO limit switches, real-time sensor feedback, JSON logging for traceability. |
-| Undergraduate Researcher, Machine Learning Security | University of Akron (remote), advised by Dr. Debopriya Roy Dipta | 2026 – present | Data poisoning detection and model evaluation methods. See Research above. |
-| Undergraduate Teaching Assistant | Dept. of Electrical and Computer Engineering, Iowa State University | May – Jul 2025 | Recitations and help hours for 40+ students in Theoretical Foundations of Computer Engineering; invited back after earning the top midterm and quiz marks in the class. |
-| Engineering Intern, Product Management | Samsung R&D Institute Bangladesh | May – Aug 2024 | Feature validation and software testing; relayed technical findings between engineering and non-technical stakeholders. |
-
----
-
-## Tech stack
-
-**Hardware & HDL:** VHDL · Verilog · Vivado · Vitis · ModelSim · Quartus · Zynq-7000 · ZedBoard
-
-**Embedded:** C · TM4C123G (Tiva C) · Raspberry Pi · GPIO/PWM/UART · real-time sensor feedback
-
-**ML & Data:** Python · TensorFlow · scikit-learn · NumPy · pandas · CUDA · CNNs/DNNs · anomaly detection · fixed-point / quantized inference · experimental design
-
-**Languages:** Python · C/C++ · VHDL · Verilog · Bash
-
-**Tools:** Git · Linux · Jupyter · Vivado · Vitis · ModelSim · Quartus
-
----
-
-<details>
-<summary><b>Coursework</b></summary>
-<br/>
-
-Hardware Design for Machine Learning (CprE 487) · Machine Learning: A Signal Processing
-Perspective (EE 425) · Fundamentals of Machine Learning for Engineering and Cybersecurity (CprE
-325) · Computer Architecture · Embedded Systems · Operating Systems · Data Structures and
-Algorithms · Digital Logic · Object-Oriented Programming
-
-</details>
-
-<details>
-<summary><b>Leadership</b></summary>
-<br/>
-
-- **Team Leader, Programming Hero Community** — mentored 40+ new students in programming fundamentals.
-- **Board Member, Bangladeshi Student Association at Iowa State** — 200+ member community.
-
-</details>
-
-<details>
-<summary><b>Additional coursework projects</b></summary>
-<br/>
-
-| Repo | What it is |
+| Role | Focus |
 |---|---|
-| [vhdl_architecture_test](https://github.com/RafatMomin/vhdl_architecture_test) | VHDL testbenches and simulations for foundational computer architecture components — register files, multiplexers, decoders, extenders, a simplified MIPS datapath. |
-| [combinational-logic-test](https://github.com/RafatMomin/combinational-logic-test) | VHDL implementations and testbenches for combinational logic circuits — multiplexers, complementors, adders. |
-| [High-School-Projects](https://github.com/RafatMomin/High-School-Projects) | Collection of early C/C++ projects: a maze solver, a library management system, and more. |
-| [ExpenseTracker](https://github.com/RafatMomin/ExpenseTracker) | Console-based expense tracker in C. |
-| [Sorting-2D-Integer-Points](https://github.com/RafatMomin/Sorting-2D-Integer-Points) | Median-coordinate computation over a set of 2D integer points. |
-| [Profit-Utilization-for-Internet-Service](https://github.com/RafatMomin/Profit-Utilization-for-Internet-Service) | Grid-based bandwidth allocation optimization for an ISP. |
-| [Archived-Message-Reconstruction](https://github.com/RafatMomin/Archived-Message-Reconstruction) | Binary-tree-based message decoder. |
-| [A-Stout-List](https://github.com/RafatMomin/A-Stout-List) | Custom linked-list implementation of the List/ListIterator interfaces. |
+| **Undergraduate Teaching Assistant, Digital Logic** · Iowa State University<br><sub>Oct 2026 – present</sub> | Debug student combinational, finite-state-machine and sequential control designs, explain the fixes, and give feedback on correctness and design trade-offs. |
+| **Embedded Systems Engineer, Senior Design** · Trigger Interactive (client project)<br><sub>Jan 2026 – present</sub> | The servo calibration platform above: embedded control and repeatable test infrastructure on Raspberry Pi 5, hardware/software debugging, and refining sensor placement and calibration accuracy with a multidisciplinary team. |
+| **Undergraduate Researcher, ML Security** · University of Akron (remote collaboration)<br><sub>2026 – present</sub> | Data-poisoning attacks and detection methods for ML models. See [Research](#research--experimental-systems). |
+| **Undergraduate Teaching Assistant, Computer Engineering** · Iowa State University<br><sub>May – Jul 2025</sub> | Led recitations and office hours for about 40 students: Verilog and Quartus exercises, RTL simulation debugging, digital logic problem-solving. |
+| **Engineering Intern, Product Management / Technical Validation** · Samsung R&D Institute Bangladesh<br><sub>May – Aug 2024</sub> | Reviewed requirements, validated system-level features and debugged integration issues with cross-functional teams; documented findings and constraints for engineering reviews. |
 
-</details>
+<br>
+
+## Research & Experimental Systems
+
+I'm interested in what makes ML systems trustworthy in practice: how they are attacked, how attacks are
+detected, and how to measure honestly whether a defense works. Related interests include industrial
+control system security, side-channel analysis, honeypots, and benchmarking how AI models reason.
+
+### ModelGuard &nbsp;<sub>training-data poisoning, attack and defense</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/modelguard-crossover-dark.svg">
+  <img src="assets/modelguard-crossover-light.svg" width="100%" alt="Chart: Random Forest fraud-class F1 versus poisoning rate. Filtering detector flags and retraining improves F1 up to about 5 percent poisoning and makes it worse at 10 and 20 percent.">
+</picture>
+
+A controlled study of label-flipping attacks on a fraud classifier. An Isolation Forest detector,
+referenced on the majority class, finds the poisoned rows with **0.94–0.96 precision and recall** at
+1–5% poisoning. The more useful result is the crossover above: removing flagged rows and retraining
+helps up to about 5%, then the detector's own false positives strip enough real data that the
+"repaired" model is worse than the poisoned one. The repository documents its limitations as
+carefully as its results.
+
+[Repository](https://github.com/RafatMomin/ModelGuard) · [Model card](https://github.com/RafatMomin/ModelGuard/blob/main/ModelGuard_ModelCard.md) · Follow-on work on post-training backdoor detection is in progress and not yet public.
+
+### Experimental systems
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**[CNN Inference Engine on Zynq](https://github.com/RafatMomin/cnn-inference-engine-fpga)**<br>
+<sub>C++ · Vitis · Zynq-7000 / ZedBoard</sub>
+
+A C++ CNN inference engine with an 8×8 output-tiled, cache-aware convolution path and a fixed-point
+numeric core, running unmodified on an x86 host and the ZedBoard's ARM cores.
+
+</td>
+<td width="50%" valign="top">
+
+**[GPU Training & Inference Profiling](https://github.com/RafatMomin/dnn-gpu-training-tinyimagenet)**<br>
+<sub>Python · TensorFlow · CUDA · co-authored lab</sub>
+
+Training and profiling CNNs on 200-class TinyImageNet. On 1,000 images, batching lifted throughput
+from **8.62 img/s** (one image per call) to **100.47 img/s** at batch size 200.
+
+</td>
+</tr>
+</table>
+
+<br>
+
+## Technical Capabilities
+
+| Area | What I've used |
+|---|---|
+| **Software & backend** | Python, FastAPI, Flask, Pydantic, SQLAlchemy, Celery, Redis, REST, Server-Sent Events, WebSocket, Java, Spring Boot, Android, C/C++ |
+| **Embedded & hardware** | C on TM4C123G, Raspberry Pi 5, PCA9685, PWM / GPIO / I2C / UART, VHDL, Verilog, ModelSim / QuestaSim, Quartus, Vivado, Vitis, Zynq-7000, oscilloscopes, logic analyzers |
+| **Video & media** | FFmpeg, HLS, MPEG-DASH, CMAF packaging, hls.js, dash.js, ABR behavior, QoE metrics |
+| **ML & security** | TensorFlow, scikit-learn, anomaly detection, data-poisoning evaluation, fixed-point inference, GPU profiling |
+| **Data, cloud & DevOps** | PostgreSQL, TimescaleDB, S3 (boto3), Docker / Compose, Nginx, Grafana, GitHub Actions |
+| **Testing & diagnostics** | pytest, Vitest, Playwright network throttling, Locust load testing, testcontainers, mypy, GDB, RTL testbenches |
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,c,cpp,ts,react,fastapi,postgres,redis,docker,aws,linux,raspberrypi,tensorflow,githubactions&perline=14" height="34" alt="Python, C, C++, TypeScript, React, FastAPI, PostgreSQL, Redis, Docker, AWS, Linux, Raspberry Pi, TensorFlow, GitHub Actions">
+</p>
+
+<br>
 
 ---
 
 <p align="center">
-<img src="https://github-readme-stats.vercel.app/api?username=RafatMomin&show_icons=true&theme=transparent&hide_border=true&title_color=2563EB&icon_color=2563EB&text_color=888888" alt="Rafat Momin's GitHub stats" height="165"/>
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=RafatMomin&layout=compact&theme=transparent&hide_border=true&title_color=2563EB&text_color=888888" alt="Rafat Momin's most-used languages" height="165"/>
+  <sub>Open to conversations about engineering roles and research. The fastest way to reach me is
+  <a href="mailto:rafatmom@iastate.edu">rafatmom@iastate.edu</a>.</sub>
 </p>
-
-<p align="center">
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=RafatMomin&theme=transparent&hide_border=true&ring=2563EB&fire=2563EB&currStreakLabel=2563EB" alt="Rafat Momin's GitHub contribution streak"/>
-</p>
-
----
-
-<div align="center">
-
-Open to conversations about research collaboration, new-grad roles, or anything embedded/ML.
-Reach me at **rafatmom@iastate.edu**.
-
-</div>

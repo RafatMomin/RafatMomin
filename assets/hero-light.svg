@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+<title id="t">Rafat Momin: Computer Engineer, Software Developer, Systems and ML Security Researcher</title>
+<desc id="d">B.S. Computer Engineering, Iowa State University, graduating December 2026. Available for full-time roles from January 2027 and open to relocation.</desc>
+<defs>
+ <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#E9EAE6"/></pattern>
+ <linearGradient id="fade" x1="0" x2="1"><stop offset="0" stop-color="#FAFAF8" stop-opacity="1"/><stop offset=".6" stop-color="#FAFAF8" stop-opacity=".25"/><stop offset="1" stop-color="#FAFAF8" stop-opacity="0"/></linearGradient>
+ <style>
+  .s{font-size:12px;fill:#7D8693} .m{font-family:'JetBrains Mono','SF Mono','Cascadia Code',Consolas,Menlo,monospace;letter-spacing:.02em} .f{font-family:'Inter','Segoe UI Variable','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif}
+  .up{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+  .d1{animation-delay:.1s} .d2{animation-delay:.25s} .d3{animation-delay:.4s} .d4{animation-delay:.55s} .d5{animation-delay:.7s}
+  @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .trace{stroke-dasharray:1;stroke-dashoffset:0;animation:draw 2.6s .5s cubic-bezier(.6,0,.2,1) both}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .head{animation:headin 2.6s .5s linear both}
+  @keyframes headin{0%,95%{opacity:0}100%{opacity:1}}
+  .pulse{transform-origin:center;transform-box:fill-box;animation:pulse 2.4s 1.2s ease-out infinite}
+  @keyframes pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
+  @media (prefers-reduced-motion:reduce){.up,.trace,.head,.pulse{animation:none} .pulse{opacity:0}}
+ </style>
+</defs>
+<rect width="1200" height="400" rx="18" fill="#FAFAF8"/>
+<rect width="1200" height="400" rx="18" fill="url(#g)"/>
+<rect x="0" y="0" width="760" height="400" fill="url(#fade)"/>
+<rect x=".5" y=".5" width="1199" height="399" rx="17.5" fill="none" stroke="#E1E3DE"/>
+<g class="up d1"><text x="64" y="80" class="m" font-size="13" fill="#0E8F86" letter-spacing=".14em">COMPUTER ENGINEERING · IOWA STATE UNIVERSITY</text></g>
+<g class="up d2"><text x="61" y="154" class="f" font-size="68" font-weight="650" fill="#0E1116" letter-spacing="-.02em">Rafat Momin</text></g>
+<g class="up d3"><text x="64" y="198" class="f" font-size="21" fill="#4A5562">Computer Engineer · Software Developer · Systems &amp; ML Security Researcher</text></g>
+<g class="up d4"><text x="64" y="246" class="m" font-size="14" fill="#7D8693">software · backend · embedded · video infrastructure · security · applied ML</text></g>
+<g class="up d5">
+ <rect x="64" y="288" width="472" height="44" rx="22" fill="#F1F2EF" stroke="#E1E3DE"/>
+ <circle cx="90" cy="310" r="5" fill="#B7791F"/>
+ <circle cx="90" cy="310" r="5" fill="#B7791F" class="pulse"/>
+ <text x="106" y="315" class="f" font-size="15" fill="#0E1116">B.S. Dec 2026 · Available Jan 2027 · Open to relocation</text>
+</g>
+<g class="up d3">
+ <text x="880" y="80" class="m s" letter-spacing=".14em">ADAPTIVE BITRATE · RENDITION OVER TIME</text>
+ <line x1="880" x2="1148" y1="118" y2="118" stroke="#E1E3DE" stroke-dasharray="2 6"/><text x="866" y="122" text-anchor="end" class="m s">1080p</text><line x1="880" x2="1148" y1="166" y2="166" stroke="#E1E3DE" stroke-dasharray="2 6"/><text x="866" y="170" text-anchor="end" class="m s">720p</text><line x1="880" x2="1148" y1="214" y2="214" stroke="#E1E3DE" stroke-dasharray="2 6"/><text x="866" y="218" text-anchor="end" class="m s">480p</text><line x1="880" x2="1148" y1="262" y2="262" stroke="#E1E3DE" stroke-dasharray="2 6"/><text x="866" y="266" text-anchor="end" class="m s">360p</text>
+ <path d="M880,262 L918,262 L918,166 L978,166 L978,118 L1024,118 L1024,214 L1062,214 L1062,166 L1094,166 L1094,118 L1148,118" pathLength="1" fill="none" stroke="#0E8F86" stroke-width="2.5" stroke-linejoin="round" class="trace"/>
+ <g class="head"><circle cx="1148" cy="118" r="5" fill="#0E8F86"/><circle cx="1148" cy="118" r="11" fill="none" stroke="#0E8F86" stroke-opacity=".35"/></g>
+ <line x1="880" x2="1148" y1="300" y2="300" stroke="#E1E3DE"/>
+ <line x1="880" x2="880" y1="296" y2="304" stroke="#7D8693"/><line x1="947" x2="947" y1="296" y2="304" stroke="#7D8693"/><line x1="1014" x2="1014" y1="296" y2="304" stroke="#7D8693"/><line x1="1081" x2="1081" y1="296" y2="304" stroke="#7D8693"/><line x1="1148" x2="1148" y1="296" y2="304" stroke="#7D8693"/>
+ <text x="880" y="324" class="m s">0 s</text><text x="1148" y="324" text-anchor="end" class="m s">t</text>
+</g>
+</svg>
